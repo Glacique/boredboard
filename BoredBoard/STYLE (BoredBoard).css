@@ -1,0 +1,302 @@
+/* ==========================================================
+   BoredBoard - shared stylesheet (SE 250 Lab 8)
+   Matches the M2 wireframes: student dashboard (purple),
+   instructor view (maroon), login screen (gray + blue).
+   Page theme = class on <body>:student | instructor | login
+   ========================================================== */
+
+:root {
+  --purple-header: #b69fd0;   /* top bar */
+  --purple-panel:  #7b4ca3;   /* panel title bars, borders */
+  --purple-dark:   #5e3a85;
+  --lavender:      #dcc3ff;   /* dashboard background */
+  --gray:          #d9d9d9;   /* announcements / instructor cards */
+  --cork:          #8a5a2b;   /* pin board border */
+  --cork-bg:       #f6eedd;
+  --yellow:        #e6e08a;   /* sticky note */
+  --pink:          #ff5fe8;   /* sticky note */
+  --red:           #f03a3a;   /* class tiles / events */
+  --green:         #1f9d4d;
+  --dkgreen:       #17513a;
+  --blue:          #1e8fff;
+  --teal:          #2aa6b8;
+  --maroon:        #7b1e26;   /* instructor theme */
+  --maroon-dark:   #5a131a;
+  --login-blue:    #2f8bff;
+  --text:          #1f1f2b;
+  --muted:         #5f6270;
+  --ok:            #1e7e4a;
+  --err:           #b3261e;
+  --radius:        8px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.4;
+  color: var(--text);
+  background: #f1ecf8;
+  /* flexbox sticky footer */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+body.theme-student    { background: var(--lavender); }
+body.theme-instructor { background: var(--maroon); }
+body.theme-login      { background: #ece3f7; }
+
+main { flex: 1; }
+.container { max-width: 1200px; margin: 0 auto; padding: 1.25rem; }
+h2 { margin: 0 0 0.75rem; }
+h3 { margin: 0 0 0.5rem; }
+
+/* ---------- header: logo (left) | nav | account (right) ---------- */
+header {
+  background: var(--purple-header);
+  color: #fff;
+  padding: 0.6rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.theme-instructor header { background: var(--maroon-dark); }
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  line-height: 0.95;
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.5rem;
+  font-weight: 300;
+  letter-spacing: 3px;
+  text-transform: lowercase;
+}
+
+.nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.25rem; flex-wrap: wrap; }
+.nav a {
+  display: block;
+  color: #fff;
+  text-decoration: none;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius);
+}
+.nav a:hover { background: rgba(0, 0, 0, 0.18); }
+.nav a.active { background: #fff; color: var(--purple-dark); font-weight: 600; }
+.theme-instructor .nav a.active { color: var(--maroon); }
+
+.account { display: flex; align-items: center; gap: 0.6rem; }
+.account-chip {
+  background: #fff;
+  color: #3a3aa0;
+  font-size: 0.75rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  text-decoration: underline;
+}
+.avatar {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: #c9c9c9;
+  border: 2px solid #fff;
+}
+.logout { color: #fff; font-size: 0.85rem; }
+
+/* ---------- panels (shared by dashboard + instructor) ---------- */
+.panel {
+  background: #fff;
+  border: 2px solid var(--purple-panel);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.panel-title {
+  margin: 0;
+  background: var(--purple-panel);
+  color: #fff;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 0.35rem 0.5rem;
+}
+.panel-body { padding: 0.6rem; font-size: 0.8rem; }
+
+/* ---------- STUDENT DASHBOARD (3-column flexbox) ---------- */
+.dashboard {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1rem;
+}
+.dash-left   { flex: 0 0 230px; display: flex; flex-direction: column; gap: 1rem; }
+.dash-center { flex: 1 1 auto; display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+.dash-right  { flex: 0 0 200px; }
+
+.connect-btn {
+  display: block;
+  margin: 0 auto 0.5rem;
+  background: var(--purple-header);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 0.35rem 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.email-item { border-bottom: 1px solid #e3e3e8; padding: 0.3rem 0; }
+.email-item strong { display: block; font-size: 0.78rem; }
+
+.announcements .panel-body { background: var(--gray); min-height: 150px; }
+.note { margin-bottom: 0.5rem; font-size: 0.75rem; }
+.note .from { font-weight: 700; }
+.note.pinned { color: #c0392b; }
+
+/* calendar */
+.calendar-wrap { display: flex; gap: 0.5rem; align-items: stretch; }
+.calendar {
+  flex: 1;
+  display: flex;
+  background: #fff;
+  border: 2px solid var(--purple-panel);
+  border-radius: 6px;
+  min-height: 190px;
+}
+.cal-day { flex: 1; border-right: 1px solid var(--purple-panel); display: flex; flex-direction: column; }
+.cal-day:last-child { border-right: none; }
+.cal-head { text-align: center; font-size: 1.2rem; color: var(--purple-panel); border-bottom: 1px solid var(--purple-panel); }
+.cal-body { padding: 0.25rem; display: flex; flex-direction: column; gap: 0.3rem; }
+.event { color: #fff; font-size: 0.62rem; font-weight: 700; border-radius: 3px; padding: 0.2rem 0.3rem; }
+.ev-red { background: var(--red); }
+.ev-green { background: var(--green); }
+.ev-dkgreen { background: var(--dkgreen); }
+.ev-blue { background: var(--teal); }
+.eye-toggles { display: flex; flex-direction: column; gap: 0.4rem; justify-content: center; }
+.eye-btn {
+  background: #fff; border: 2px solid var(--purple-dark); border-radius: 4px;
+  font-size: 0.6rem; font-weight: 700; padding: 0.3rem 0.4rem; cursor: pointer;
+}
+
+/* discussions + posts (two columns, flexbox) */
+.discussions {
+  display: flex;
+  background: #fff;
+  border: 2px solid var(--purple-panel);
+  border-radius: 6px;
+}
+.disc-col { flex: 1; padding: 0.5rem 0.9rem; }
+.disc-col + .disc-col { border-left: 2px solid var(--purple-panel); }
+.disc-col h3 { text-align: center; font-weight: 400; color: var(--purple-dark); font-size: 1.1rem; }
+.disc-col a { color: #6a6aa8; font-size: 0.8rem; }
+.empty { color: #b9b9c4; text-align: center; font-size: 0.8rem; }
+
+/* pin board */
+.pinboard {
+  background: var(--cork-bg);
+  border: 4px solid var(--cork);
+  border-radius: 10px;
+  padding: 0.6rem 0.9rem 0.9rem;
+}
+.pinboard h3 { font-weight: 400; color: #6b5a44; font-size: 0.95rem; }
+.sticky-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+.sticky {
+  width: 150px; min-height: 90px;
+  padding: 0.5rem;
+  font-family: "Segoe Print", "Comic Sans MS", cursive;
+  font-size: 0.78rem;
+  box-shadow: 2px 3px 5px rgba(0, 0, 0, 0.25);
+}
+.sticky-yellow { background: var(--yellow); }
+.sticky-pink   { background: var(--pink); }
+
+/* classes column */
+.classes .panel-body { background: #1e1e1e; padding: 0.4rem; display: flex; flex-direction: column; gap: 0.4rem; }
+.class-tile {
+  display: flex; justify-content: space-between; align-items: center;
+  color: #fff; font-size: 0.78rem; padding: 0.6rem 0.6rem; border-radius: 3px;
+}
+.class-tile .icon { background: rgba(255, 255, 255, 0.2); border-radius: 4px; padding: 0.2rem 0.5rem; font-weight: 700; }
+.tile-red { background: var(--red); }
+.tile-green { background: var(--green); }
+.tile-dkgreen { background: var(--dkgreen); }
+.tile-blue { background: var(--blue); }
+
+/* ---------- INSTRUCTOR VIEW (flexbox) ---------- */
+.instructor-layout { display: flex; gap: 1.25rem; align-items: flex-start; padding: 1rem; color: #fff; }
+.inst-main { flex: 1 1 auto; min-width: 0; }
+.inst-side { flex: 0 0 300px; display: flex; flex-direction: column; gap: 1rem; }
+.inst-title { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.75rem; }
+.inst-title h2 { margin: 0; font-weight: 400; text-decoration: underline; }
+.class-card {
+  background: var(--gray); color: #222;
+  border-radius: 3px; padding: 0.6rem 0.8rem; margin-bottom: 0.8rem;
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem;
+}
+.class-card h3 { font-weight: 400; margin: 0; }
+.class-card .actions { display: flex; flex-direction: column; gap: 0.3rem; }
+.side-box { background: var(--gray); color: #222; padding: 0.6rem 0.8rem; border-radius: 3px; font-size: 0.85rem; }
+.side-box h3 { font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem; }
+.side-box a:not(.btn) { color: #3a3aa0; display: block; }
+.inst-discussions { background: var(--gray); color: #222; padding: 0.6rem 0.8rem; border-radius: 3px; }
+.inst-discussions h3 { display: flex; align-items: center; gap: 0.5rem; }
+
+/* ---------- LOGIN SCREEN ---------- */
+.login-box {
+  background: #d6d6d6;
+  max-width: 520px;
+  margin: 2rem auto;
+  padding: 1.5rem 2rem 2rem;
+  text-align: center;
+  border-radius: 4px;
+}
+.back-arrow { float: left; color: var(--login-blue); font-size: 2rem; text-decoration: none; line-height: 1; }
+.login-title { font-size: 2.2rem; font-weight: 300; letter-spacing: 4px; color: var(--login-blue); margin: 0.5rem 0 1rem; }
+.avatar-lg { width: 110px; height: 110px; border-radius: 50%; background: #a8a8a8; margin: 0 auto 1.25rem; }
+.login-box .form-group { margin-bottom: 0.8rem; }
+.login-box input { background: #f3f3f3; border: none; }
+.forgot { font-size: 0.8rem; color: #3a3aa0; display: block; margin-bottom: 0.9rem; }
+.educator-link { display: block; margin-top: 1rem; font-size: 0.85rem; color: #3a3aa0; }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-block; background: var(--purple-panel); color: #fff; border: none;
+  border-radius: var(--radius); padding: 0.55rem 1.2rem; font-size: 1rem; cursor: pointer; text-decoration: none;
+}
+.btn:hover { background: var(--purple-dark); }
+.btn-blue { background: var(--login-blue); }
+.btn-blue:hover { background: #1b6fd1; }
+.btn-dark { background: #444; padding: 0.2rem 0.6rem; font-size: 0.75rem; border-radius: 3px; }
+.btn-small { background: #ddd; color: #222; padding: 0.15rem 0.6rem; font-size: 0.75rem; border-radius: 3px; }
+
+/* ---------- forms (Part C) ---------- */
+.form-card { background: #fff; border: 1px solid #d9dee5; border-radius: var(--radius); padding: 1.25rem; max-width: 520px; }
+.form-group { display: flex; flex-direction: column; margin-bottom: 1rem; text-align: left; }
+.form-group label { font-weight: 600; margin-bottom: 0.25rem; }
+input[type="text"], input[type="email"], input[type="password"], input[type="date"], select, textarea {
+  padding: 0.6rem 0.75rem; border: 1px solid #c7ccd4; border-radius: var(--radius); font: inherit; width: 100%;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--login-blue); }
+
+/* ---------- messages (PHP responses, Part C) ---------- */
+.error, .success { padding: 0.75rem 1rem; border-radius: var(--radius); margin-bottom: 1rem; border-left: 4px solid; text-align: left; }
+.error   { background: #fdecea; color: var(--err); border-color: var(--err); }
+.success { background: #e7f6ed; color: var(--ok);  border-color: var(--ok); }
+
+/* ---------- data table (Part D) ---------- */
+.data-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: var(--radius); overflow: hidden; }
+.data-table th, .data-table td { padding: 0.65rem 0.9rem; text-align: left; border-bottom: 1px solid #e3e3e8; }
+.data-table th { background: var(--purple-panel); color: #fff; }
+.data-table tr:nth-child(even) td { background: #f7f3fb; }
+
+/* ---------- footer ---------- */
+footer { background: #2b2b33; color: #cfd2da; text-align: center; padding: 0.9rem; font-size: 0.85rem; }
+
+/* ---------- small screens: columns stack ---------- */
+@media (max-width: 900px) {
+  .dashboard, .instructor-layout { flex-direction: column; }
+  .dash-left, .dash-right, .inst-side { flex: 1 1 auto; width: 100%; }
+  .calendar-wrap { flex-direction: column; }
+  .eye-toggles { flex-direction: row; }
+}

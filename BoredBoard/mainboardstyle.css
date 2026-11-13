@@ -1,0 +1,331 @@
+:root {
+    --board: #a67acc;
+    --back: #cbace6;
+    --accent: #714399;
+}
+
+
+body{
+    
+background-color: var(--board);
+color: black;
+font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+
+}
+
+top-row{
+        
+    
+    display: grid;
+    grid-template-columns: 2fr 7fr 2fr;
+    gap: 5px;
+    align-items: start;
+}
+
+    .outlook{
+        background-color: var(--back);
+        border: 3px solid var(--accent);
+        border-radius: 8px;
+        padding: 10px;
+        min-height: 375px;
+        box-sizing: border-box;
+    }
+    
+    .outlook-content {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .email-preview {
+        background-color: #EEEEEE;
+        border: 2px solid var(--accent);
+        border-radius: 5px;
+        padding: 8px;
+        color: black;
+        min-width: 0;
+
+    h3 {
+        font-size: 14px;
+        margin: 8px 0 4px;
+    }
+
+        p {
+            font-size: 12px;
+            margin: 0;
+            color: #555;
+        }
+
+    }
+    
+    .email-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 5px;
+    }
+    
+
+    .weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    width: 90%;
+    height: 375px;
+    margin: 0 auto;
+    }
+
+    .day{
+
+        text-align: center;
+        h1{
+            color:black;
+        }
+        p{
+            background-color: var(--accent);
+            border-width: 3px;
+            border-style: solid;
+            border-radius: 5px;
+            border-color: var(--accent);
+        }
+        color: white;
+        background-color: var(--back);
+        min-width: 0;
+        height: 370px;
+        border: 3px solid var(--accent);
+        border-radius: 4px;
+        padding: 5px;
+        box-sizing: border-box;
+    }
+
+
+    .grades{
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        background-color: var(--back);
+        border: 3px solid var(--accent);
+        border-radius: 8px;
+        padding: 8px;
+        box-sizing: border-box;
+    }  
+
+    .grade-card {
+    background-color: var(--accent);
+    color: white;
+    border-radius: 5px;
+    padding: 8px;
+}
+
+.grade-card h2,
+.grade-card p {
+    margin: 3px;
+}
+
+bottom-row {
+    display: grid;
+    grid-template-columns: 2fr 7fr 2fr;
+    gap: 5px;
+    align-items: start;
+    margin-top: 10px;
+}
+
+
+.announcements {
+    background-color: var(--back);
+    border: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 10px;
+    box-sizing: border-box;
+    margin-top: -205px;
+    min-height: 300px;
+}
+
+.announcements h2 {
+    margin: 5px 0 15px;
+}
+
+.announcement-card {
+    background-color: #EEEEEE;
+    border: 2px solid var(--accent);
+    border-radius: 5px;
+    padding: 8px;
+    color: #000000;
+    min-width: 0;
+
+}
+
+.announcement-header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.announcement-header strong {
+    font-size: 13px;
+}
+
+.announcement-header small {
+    font-size: 10px;
+}
+
+.announcement-card h5 {
+    font-size: 14px;
+    margin: 8px 0 4px;
+}
+
+.announcement-card > small {
+    font-size: 12px;
+    margin: 0;
+}
+
+.discussions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.discussion-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.discussion-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px;
+}
+
+.discussion-section {
+    background-color: var(--back);
+    border: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.discussion-section h2 {
+    margin: 5px 0 15px;
+}
+
+.discussion-card {
+    background-color: #EEEEEE;
+    border: 2px solid var(--accent);
+    border-radius: 5px;
+    padding: 8px;
+    color: #000000;
+    min-width: 0;
+}
+
+.discussion-card h5 {
+    font-size: 14px;
+    margin: 8px 0 4px;
+}
+
+.discussion-card > small {
+    font-size: 12px;
+    color: #000000;
+}
+.pinboard {
+    background-color: var(--back);
+    border: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 10px;
+    box-sizing: border-box;
+    min-height: 375px;
+    margin-top: -210px;
+}
+
+.pinboard-content {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.pin {
+    background-color: #EEEEEE;
+    border: 2px solid var(--accent);
+    border-radius: 5px;
+    padding: 10px;
+    color: black;
+}
+
+.pin h4 {
+    margin: 0 0 8px;
+}
+
+.pin p {
+    margin: 0;
+}
+
+.theme-login {
+    background-color: var(--board);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-box {
+    background-color: var(--back);
+    border: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 30px;
+    width: 300px;
+    min-height: 200px;
+    box-sizing: border-box;
+}
+
+.login-title {
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    font-weight: bold;
+}
+
+.form-group input {
+    padding: 10px;
+    border: 2px solid var(--accent);
+    border-radius: 5px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.btn {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    text-decoration: none;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.btn-blue {
+    background-color: var(--board);
+    color: white;
+}
+
+.btn-blue:hover {
+    background-color: var(--accent);
+}
+
+/* I used so much copy paste here because I was in a rush, I will cut this down when I have time, it'll be easy too.*/
