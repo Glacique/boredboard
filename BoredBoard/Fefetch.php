@@ -11,9 +11,9 @@ $conn = mysqli_connect("localhost", "root", "", "students");
             <tr><th>Name</th><th>year</th><th>GPA</th></tr>
             <?php while ($row = mysqli_fetch_assoc($result)) { ?>
                 <tr>
-                    <td><?php echo $row["name"];?></td>
-                    <td><?php echo $row["year"];?></td>
-                    <td><?php echo $row["GPA"];?></td>
+                    <td><?php echo htmlspecialchars($row["name"], ENT_QUOTES, 'UFT-8');?></td>
+                    <td><?php echo htmlspecialchars($row["year"], ENT_QUOTES, 'UFT-8');?></td>
+                    <td><?php echo htmlspecialchars($row["GPA"], ENT_QUOTES, 'UFT-8');?></td>
                 </tr>
             <?php } ?>
         </table>
