@@ -1,24 +1,55 @@
 
 <?php
+session_start();
+
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: index.html");
     exit;
 }
 
+if (!isset($_SESSION["failures"])) {
+    $_SESSION["failures"] = 0;
+}
+
+if (!isset($_SESSION["lockout"])) {
+    $_SESSION["lockout"] = 0;
+}
+
 $email = trim($_POST["email"] ?? "");
 $password = $_POST["password"] ?? "";
+$message = "";
+$messageClass = "";
 
-if ($email === "" || trim($password) === "") {
-    $message = "Error! Please fill in all required fields.";
+if (time() < $_SESSION["lockout"]) {
+    $remaining = $_SESSION["lockout"] - time();
+    $message = "Too many failed attempts! Please wait " . ceil($remaining / 60) . " minute(s) before trying again.";
     $messageClass = "error";
-} elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    $message = "Error! Please enter valid email address.";
-    $messageClass = "error";
+
 } else {
-    $message = "Form submitted successfully";
-    $messageClass = "success";
+    if ($_SESSION["lockout"] > 0) {
+        $_SESSION["lockout"] = 0;
+        $_SESSION["failures"] = 0;
+    } if ($email === "" || trim($password) === "") {
+        $message = "Error! Please fill in all required fields.";
+        $_SESSION["failures"]++;
+        $messageClass = "error";
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $message = "Error! Please enter valid email address.";
+        $_SESSION["failures"]++;
+        $messageClass = "error";
+    } else {
+        $message = "Form submitted successfully";
+        $messageClass = "success";
+        $_SESSION["failures"] = 0;
+    }
 }
-/* I simply did not have time to style the form submitted sheet. */
+
+if ($_SESSION["failures"] >= 5) {
+    $_SESSION["lockout"] = time() + 300;
+
+    $message = "Too many failed attempts! Wait 5 minutes before trying again.";
+    $messageClass = "error";
+}
 ?>
 
 <!DOCTYPE html>
