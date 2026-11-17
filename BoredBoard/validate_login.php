@@ -1,6 +1,7 @@
 
 <?php
 session_start();
+require_once "Fefetch.php";
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: index.html");
@@ -19,6 +20,7 @@ $email = trim($_POST["email"] ?? "");
 $password = $_POST["password"] ?? "";
 $message = "";
 $messageClass = "";
+$student_id = $_SESSION["student_id"];
 
 if (time() < $_SESSION["lockout"]) {
     $remaining = $_SESSION["lockout"] - time();
@@ -38,9 +40,19 @@ if (time() < $_SESSION["lockout"]) {
         $_SESSION["failures"]++;
         $messageClass = "error";
     } else {
-        $message = "Form submitted successfully";
-        $messageClass = "success";
-        $_SESSION["failures"] = 0;
+        $sql = "SELECT id FROM students WHERE email = '$email' AND password = '$password'";
+        $result = mysqli_query($conn, $sql);
+        if(mysqli_num_rows($result) > 0) {
+            $row = mysqli_fetch_assoc($result);
+            $_SESSION["student_id"] = $row["id"];
+            $_SESSION["failures"] = 0;
+            header("Location:mainboard.php");
+            exit;
+        } else {
+            $message = "Email or password was incorrect.";
+            $_SESSION["failures"]++;
+            $messageClass = "error";
+        }
     }
 }
 

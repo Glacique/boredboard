@@ -4,114 +4,196 @@
     --accent: #714399;
 }
 
-
-body{
-    
-background-color: var(--board);
-color: black;
-font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-
-
+body {
+    background-color: var(--board);
+    color: black;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-top-row{
-        
-    
+/* Shared panel and card styles */
+
+.panel {
+    background-color: var(--back);
+    border: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.content-card {
+    background-color: #EEEEEE;
+    border: 2px solid var(--accent);
+    border-radius: 5px;
+    padding: 8px;
+    color: black;
+    min-width: 0;
+}
+
+.stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.space {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Header */
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--accent);
+    margin-top: -5px;
+    margin-left: -10px;
+    margin-right: -10px;
+    margin-bottom: 10px;
+}
+
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: 10px;
+    color: #FFFFFF;
+}
+
+.logo {
+    display: flex;
+    font-size: 40px;
+    flex-direction: column;
+    font-family: monospace;
+    line-height: 0.6;
+    padding: 15px;
+    margin: 0;
+}
+
+.site-header h1 {
+    margin: 0;
+}
+
+.site-header a {
+    background-color: var(--accent);
+    color: white;
+    text-decoration: none;
+    padding: 12px 8px;
+    border-radius: 5px;
+}
+
+.site-header a:hover {
+    background-color: var(--board);
+}
+
+/* Dashboard rows */
+
+top-row,
+bottom-row {
     display: grid;
     grid-template-columns: 2fr 7fr 2fr;
     gap: 5px;
     align-items: start;
 }
 
-    .outlook{
-        background-color: var(--back);
-        border: 3px solid var(--accent);
-        border-radius: 8px;
-        padding: 10px;
-        min-height: 375px;
-        box-sizing: border-box;
-    }
-    
-    .outlook-content {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-    }
+bottom-row {
+    margin-top: 10px;
+}
 
-    .email-preview {
-        background-color: #EEEEEE;
-        border: 2px solid var(--accent);
-        border-radius: 5px;
-        padding: 8px;
-        color: black;
-        min-width: 0;
+/* Outlook */
 
-    h3 {
-        font-size: 14px;
-        margin: 8px 0 4px;
-    }
+.outlook {
+    min-height: 375px;
+}
 
-        p {
-            font-size: 12px;
-            margin: 0;
-            color: #555;
-        }
+/* Calendar */
 
-    }
-    
-    .email-info {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 5px;
-    }
-    
-
-    .weekdays {
+.weekdays {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     gap: 5px;
     width: 90%;
     height: 375px;
     margin: 0 auto;
-    }
+}
 
-    .day{
+.day {
+    text-align: center;
+    color: white;
+    background-color: var(--back);
+    min-width: 0;
+    height: 370px;
+    border: 3px solid var(--accent);
+    border-radius: 4px;
+    padding: 5px;
+    box-sizing: border-box;
+}
 
-        text-align: center;
-        h1{
-            color:black;
-        }
-        p{
-            background-color: var(--accent);
-            border-width: 3px;
-            border-style: solid;
-            border-radius: 5px;
-            border-color: var(--accent);
-        }
-        color: white;
-        background-color: var(--back);
-        min-width: 0;
-        height: 370px;
-        border: 3px solid var(--accent);
-        border-radius: 4px;
-        padding: 5px;
-        box-sizing: border-box;
-    }
+.day h1 {
+    color: black;
+    margin: 5px 0 12px;
+    font-size: 37px;
+}
 
+.day p {
+    background-color: var(--accent);
+    border-width: 3px;
+    border-style: solid;
+    border-radius: 5px;
+    border-color: var(--accent);
+}
 
-    .grades{
-        display: flex;
-        flex-direction: column;
-        gap: 5px;
-        background-color: var(--back);
-        border: 3px solid var(--accent);
-        border-radius: 8px;
-        padding: 8px;
-        box-sizing: border-box;
-    }  
+.schedule-card {
+    background-color: var(--accent);
+    color: white;
+    border-radius: 5px;
+    padding: 6px;
+    margin-bottom: 8px;
+    text-align: left;
+}
 
-    .grade-card {
+.assignment-card {
+    background-color: var(--board);
+    color: white;
+    border: 2px solid var(--board);
+    border-radius: 5px;
+    padding: 6px;
+    margin-bottom: 8px;
+    text-align: left;
+    font-size: 12px;
+}
+
+.schedule-card p {
+    margin: 3px 0;
+    background: none;
+    border: none;
+    font-size: 13px;
+}
+
+.assignment-card p {
+    margin: 3px 0;
+    background-color: var(--board);
+    border: none;
+}
+
+.schedule-card small {
+    font-size: 11px;
+}
+
+/* Classes / grades */
+
+.grades {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px;
+}
+
+.grade-card {
     background-color: var(--accent);
     color: white;
     border-radius: 5px;
@@ -123,37 +205,16 @@ top-row{
     margin: 3px;
 }
 
-bottom-row {
-    display: grid;
-    grid-template-columns: 2fr 7fr 2fr;
-    gap: 5px;
-    align-items: start;
-    margin-top: 10px;
-}
-
+/* Announcements */
 
 .announcements {
-    background-color: var(--back);
-    border: 3px solid var(--accent);
-    border-radius: 8px;
-    padding: 10px;
-    box-sizing: border-box;
     margin-top: -205px;
     min-height: 300px;
 }
 
-.announcements h2 {
+.announcements h2,
+.discussion-section h2 {
     margin: 5px 0 15px;
-}
-
-.announcement-card {
-    background-color: #EEEEEE;
-    border: 2px solid var(--accent);
-    border-radius: 5px;
-    padding: 8px;
-    color: #000000;
-    min-width: 0;
-
 }
 
 .announcement-header {
@@ -170,7 +231,8 @@ bottom-row {
     font-size: 10px;
 }
 
-.announcement-card h5 {
+.announcement-card h5,
+.discussion-card h5 {
     font-size: 14px;
     margin: 8px 0 4px;
 }
@@ -180,61 +242,21 @@ bottom-row {
     margin: 0;
 }
 
+/* Discussions */
+
 .discussions {
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
 
-.discussion-content {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.discussion-info {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 5px;
-}
-
-.discussion-section {
-    background-color: var(--back);
-    border: 3px solid var(--accent);
-    border-radius: 8px;
-    padding: 10px;
-    box-sizing: border-box;
-}
-
-.discussion-section h2 {
-    margin: 5px 0 15px;
-}
-
-.discussion-card {
-    background-color: #EEEEEE;
-    border: 2px solid var(--accent);
-    border-radius: 5px;
-    padding: 8px;
-    color: #000000;
-    min-width: 0;
-}
-
-.discussion-card h5 {
-    font-size: 14px;
-    margin: 8px 0 4px;
-}
-
 .discussion-card > small {
     font-size: 12px;
-    color: #000000;
 }
+
+/* Pin Board */
+
 .pinboard {
-    background-color: var(--back);
-    border: 3px solid var(--accent);
-    border-radius: 8px;
-    padding: 10px;
-    box-sizing: border-box;
     min-height: 375px;
     margin-top: -210px;
 }
@@ -246,11 +268,7 @@ bottom-row {
 }
 
 .pin {
-    background-color: #EEEEEE;
-    border: 2px solid var(--accent);
-    border-radius: 5px;
     padding: 10px;
-    color: black;
 }
 
 .pin h4 {
@@ -260,6 +278,8 @@ bottom-row {
 .pin p {
     margin: 0;
 }
+
+/* Login page */
 
 .theme-login {
     background-color: var(--board);
@@ -327,5 +347,3 @@ bottom-row {
 .btn-blue:hover {
     background-color: var(--accent);
 }
-
-/* I used so much copy paste here because I was in a rush, I will cut this down when I have time, it'll be easy too.*/
