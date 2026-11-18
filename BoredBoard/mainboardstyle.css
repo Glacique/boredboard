@@ -279,6 +279,38 @@ bottom-row {
     margin: 0;
 }
 
+form { 
+    background: white; 
+    padding: 5px; 
+    border-radius: 8px; 
+    max-width: 200px;
+    margin: 20 0 0px auto; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2); 
+}
+
+input, 
+textarea {
+    width: 100%; 
+    margin-top: 10px; 
+    padding: 3px; 
+    box-sizing: 
+    border-box;
+}
+
+.container {
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 10px;
+}
+
+.card {
+    background: white; 
+    width: 200px; 
+    padding: 5px; 
+    border-radius: 
+    8px;
+}
+
 /* Login page */
 
 .theme-login {

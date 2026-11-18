@@ -35,7 +35,36 @@ while ($row = mysqli_fetch_assoc($assignment_result)) {
     $day = date("l", strtotime($row["due_date"]));
     $assignments[$day][] = $row; 
 }
+
+$sql_classes = "SELECT class_name, teacher FROM classes WHERE student_id = $student_id ORDER BY id";
+
+$class_result = mysqli_query($conn, $sql_classes);
+
+$grades = ["B+", "A", "A-", "A"];
+$i = 0;
+
+
+
 ?>
+
+
+          <?php
+                $conn = new mysqli("localhost", "root", "", "students");
+                if ($conn->connect_error) {
+                die("Connection failed: " . $conn->connect_error);
+                }
+                
+                $result = $conn->query("SELECT * FROM posts");
+                if ($_SERVER["REQUEST_METHOD"] == "POST") {
+                    $stmt = $conn->prepare("INSERT INTO posts (title, content) VALUES (?, ?)");
+                    $stmt->bind_param("ss", $_POST["title"], $_POST["content"]);
+                    $stmt->execute();
+
+                    // Reload the page so refreshing doesn't add the post twice
+                    header("Location: " . $_SERVER["PHP_SELF"]);
+                exit;
+                }  
+            ?>
 
 
 <!DOCTYPE html>
@@ -64,7 +93,7 @@ while ($row = mysqli_fetch_assoc($assignment_result)) {
         
         <div class="outlook panel">
             <h1>OutLook</h1>
-
+            <div style="height: 250px; overflow: auto; border: 1px solid #ccc;">
             <div class="outlook-content stack">
                 
                 <div class="email-preview content-card">
@@ -85,6 +114,7 @@ while ($row = mysqli_fetch_assoc($assignment_result)) {
                     <small>This week's lecture slides are now available...</small>
                
                 </div>
+            </div>
             </div>
         </div>   
 
@@ -148,32 +178,19 @@ while ($row = mysqli_fetch_assoc($assignment_result)) {
                 
                 echo ("GPA: ");
                 echo $row["GPA"];
-            ?>  
-            <form action="Fefetch.php" method="POST"></form>
+            
+            while ($class = mysqli_fetch_assoc($class_result)) {
+                ?>
+                    <div class="grade-card">
+                        <h2><?php echo htmlspecialchars($class["class_name"]); ?></h2>
+                        <p><?php echo htmlspecialchars($class["teacher"]); ?></p>
+                        <h2><?php echo $grades[$i % 4]; ?></h2>
+                    </div>
 
-            <div class="grade-card">
-                <h2>MATH 217</h2>
-                <p>Ian Stra Ucktor</p>
-                <h2>B+</h2>
-            </div>
-
-            <div class="grade-card">
-                <h2>CMST 191</h2>
-                <p>Tia Cher</p>
-                <h2>A</h2>
-            </div>
-
-            <div class="grade-card">
-                <h2>SE 250</h2>
-                <p>Prophe S. Orr</p>
-                <h2>A-</h2>
-            </div>
-
-            <div class="grade-card">
-                <h2>CSCI 212</h2>
-                <p>Ed U. Cater</p>
-                <h2>A</h2>
-            </div>
+                <?php
+                    $i++;
+            }
+                ?>
         </div>
 
     </top-row>
@@ -182,7 +199,7 @@ while ($row = mysqli_fetch_assoc($assignment_result)) {
         
         <div class="announcements panel">
                 <h2>Announcements</h2>
-
+                <div style="height: 100px; overflow: auto; border: 1px solid #ccc;">`
                 <div class="announcement-card content-card">
                     <div class="announcement-header">
                         <strong>Math 217 Announcement</strong>
@@ -191,28 +208,50 @@ while ($row = mysqli_fetch_assoc($assignment_result)) {
                     <h5>No class this afternoon</h5>
                     <small>Today is Labor Day and we will not be meeting...</small>
                 </div> 
-
+                </div>
 
 
         </div>
 
         <div class="pinboard panel">
             <h2>Your Pin Board</h2>
+            <?php
+                $result = $conn->query("SELECT * FROM posts ORDER BY id DESC");
+            ?>
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <meta charset="UTF-8">
+                    <title>Posts</title>
+                    <style>
+                        form { background: white; padding: 5px; border-radius: 8px; max-width: 200px;
+                        margin: 20 0 0px auto; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+                        input, textarea {width: 100%; margin-top: 10px; padding: 3px; box-sizing: border-box;}
+                        .container {display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;}
+                        .card {background: white; width: 200px; padding: 5px; border-radius: 8px;}
+                    </style>
+            </head>
+                <body>
+                    <h1>Posts</h1>
 
-            <div class="pinboard-content">
-                <div class="pin content-card">
-                <h4>Study</h4>
-                <p>Review chapters 4 through 6 for the chemistry exam</p>
+    <form method="POST">
+        <input type="text" name="title" placeholder="Title" required>
+        <textarea name="content" placeholder="Content" required></textarea>
+        <button type="submit">Add Post</button>
+    </form>
+
+    <div class="container">
+        <?php while ($row = $result->fetch_assoc()): ?>
+            <div class="card">
+                <h3><?= htmlspecialchars($row["title"]) ?></h3>
+                <p><?= htmlspecialchars($row["content"]) ?></p>
             </div>
-
-            <div class="pin content-card">
-                <h4>Resource</h4>
-                <p>Link to useful course material</p>
-            </div>
+        <?php endwhile; ?>
+    </div>
+                </body>
+            </html>
+            <?php $conn->close(); ?>    
         </div>
-        </div>
-
-
 
         <div class="discussions">
 
