@@ -35,6 +35,16 @@ while ($row = mysqli_fetch_assoc($assignment_result)) {
     $day = date("l", strtotime($row["due_date"]));
     $assignments[$day][] = $row; 
 }
+
+$sql_classes = "SELECT class_name, teacher FROM classes WHERE student_id = $student_id ORDER BY id";
+
+$class_result = mysqli_query($conn, $sql_classes);
+
+$grades = ["B+", "A", "A-", "A"];
+$i = 0;
+
+
+
 ?>
 
 
@@ -148,32 +158,19 @@ while ($row = mysqli_fetch_assoc($assignment_result)) {
                 
                 echo ("GPA: ");
                 echo $row["GPA"];
-            ?>  
-            <form action="Fefetch.php" method="POST"></form>
+            
+            while ($class = mysqli_fetch_assoc($class_result)) {
+                ?>
+                    <div class="grade-card">
+                        <h2><?php echo htmlspecialchars($class["class_name"]); ?></h2>
+                        <p><?php echo htmlspecialchars($class["teacher"]); ?></p>
+                        <h2><?php echo $grades[$i % 4]; ?></h2>
+                    </div>
 
-            <div class="grade-card">
-                <h2>MATH 217</h2>
-                <p>Ian Stra Ucktor</p>
-                <h2>B+</h2>
-            </div>
-
-            <div class="grade-card">
-                <h2>CMST 191</h2>
-                <p>Tia Cher</p>
-                <h2>A</h2>
-            </div>
-
-            <div class="grade-card">
-                <h2>SE 250</h2>
-                <p>Prophe S. Orr</p>
-                <h2>A-</h2>
-            </div>
-
-            <div class="grade-card">
-                <h2>CSCI 212</h2>
-                <p>Ed U. Cater</p>
-                <h2>A</h2>
-            </div>
+                <?php
+                    $i++;
+            }
+                ?>
         </div>
 
     </top-row>
