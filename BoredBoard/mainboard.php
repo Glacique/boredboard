@@ -74,9 +74,9 @@ $i = 0;
         
         <div class="outlook panel">
             <h1>OutLook</h1>
-
+            <div style="height: 250px; overflow: auto; border: 1px solid #ccc;">
             <div class="outlook-content stack">
-                <div style="height: 100px; overflow: auto; border: 1px solid #ccc;">
+                
                 <div class="email-preview content-card">
                     <div class="email-info space">
                         <strong>New Emails</strong>
@@ -85,7 +85,7 @@ $i = 0;
                     <h5>New Grade Posted</h5>
                     <small>Your instructor has posted a new grade...</small>
                 </div> 
-                </div>
+
                 <div class="email-preview content-card">
                     <div class="email-info space">
                         <strong>Prof. Johnson</strong>
@@ -95,6 +95,7 @@ $i = 0;
                     <small>This week's lecture slides are now available...</small>
                
                 </div>
+            </div>
             </div>
         </div>   
 
