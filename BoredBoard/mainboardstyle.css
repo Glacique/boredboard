@@ -379,3 +379,79 @@ textarea {
 .btn-blue:hover {
     background-color: var(--accent);
 }
+
+/* ---------- Clickable assignments (mark complete) ---------- */
+
+/* the global "form" rule above gives forms a white card look; undo it here */
+.assignment-form {
+    background: none;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+    max-width: none;
+    border-radius: 0;
+}
+
+button.assignment-card {
+    display: block;
+    width: 100%;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+button.assignment-card:hover {
+    border-color: var(--accent);
+}
+
+.assignment-card.done {
+    opacity: 0.55;
+    text-decoration: line-through;
+}
+
+/* ---------- Collapsible discussions ---------- */
+
+.discussion-section summary {
+    cursor: pointer;
+}
+
+.discussion-section summary h2 {
+    display: inline-block;
+    margin: 5px 0 10px;
+}
+
+.discussion-section[open] summary h2 {
+    margin-bottom: 15px;
+}
+
+/* ---------- Theme picker (header) ---------- */
+
+.theme-picker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+}
+
+.theme-picker label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.theme-picker input[type="color"] {
+    width: 30px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.theme-picker button {
+    cursor: pointer;
+    border: none;
+    border-radius: 4px;
+    padding: 4px 8px;
+}
