@@ -66,7 +66,7 @@ while ($row = mysqli_fetch_assoc($assignment_result)) {
             <h1>OutLook</h1>
 
             <div class="outlook-content stack">
-                
+                <div style="height: 100px; overflow: auto; border: 1px solid #ccc;">
                 <div class="email-preview content-card">
                     <div class="email-info space">
                         <strong>New Emails</strong>
@@ -75,7 +75,7 @@ while ($row = mysqli_fetch_assoc($assignment_result)) {
                     <h5>New Grade Posted</h5>
                     <small>Your instructor has posted a new grade...</small>
                 </div> 
-
+                </div>
                 <div class="email-preview content-card">
                     <div class="email-info space">
                         <strong>Prof. Johnson</strong>
@@ -182,7 +182,7 @@ while ($row = mysqli_fetch_assoc($assignment_result)) {
         
         <div class="announcements panel">
                 <h2>Announcements</h2>
-
+                <div style="height: 100px; overflow: auto; border: 1px solid #ccc;">`
                 <div class="announcement-card content-card">
                     <div class="announcement-header">
                         <strong>Math 217 Announcement</strong>
@@ -191,7 +191,7 @@ while ($row = mysqli_fetch_assoc($assignment_result)) {
                     <h5>No class this afternoon</h5>
                     <small>Today is Labor Day and we will not be meeting...</small>
                 </div> 
-
+                </div>
 
 
         </div>
