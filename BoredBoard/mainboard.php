@@ -48,6 +48,25 @@ $i = 0;
 ?>
 
 
+          <?php
+                $conn = new mysqli("localhost", "root", "", "students");
+                if ($conn->connect_error) {
+                die("Connection failed: " . $conn->connect_error);
+                }
+                
+                $result = $conn->query("SELECT * FROM posts");
+                if ($_SERVER["REQUEST_METHOD"] == "POST") {
+                    $stmt = $conn->prepare("INSERT INTO posts (title, content) VALUES (?, ?)");
+                    $stmt->bind_param("ss", $_POST["title"], $_POST["content"]);
+                    $stmt->execute();
+
+                    // Reload the page so refreshing doesn't add the post twice
+                    header("Location: " . $_SERVER["PHP_SELF"]);
+                exit;
+                }  
+            ?>
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -196,21 +215,43 @@ $i = 0;
 
         <div class="pinboard panel">
             <h2>Your Pin Board</h2>
+            <?php
+                $result = $conn->query("SELECT * FROM posts ORDER BY id DESC");
+            ?>
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <meta charset="UTF-8">
+                    <title>Posts</title>
+                    <style>
+                        form { background: white; padding: 5px; border-radius: 8px; max-width: 200px;
+                        margin: 20 0 0px auto; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+                        input, textarea {width: 100%; margin-top: 10px; padding: 3px; box-sizing: border-box;}
+                        .container {display: flex; flex-wrap: wrap; gap: 10px;}
+                        .card {background: white; width: 200px; padding: 5px; border-radius: 8px;}
+                    </style>
+            </head>
+                <body>
+                    <h1>Posts</h1>
 
-            <div class="pinboard-content">
-                <div class="pin content-card">
-                <h4>Study</h4>
-                <p>Review chapters 4 through 6 for the chemistry exam</p>
+    <form method="POST">
+        <input type="text" name="title" placeholder="Title" required>
+        <textarea name="content" placeholder="Content" required></textarea>
+        <button type="submit">Add Post</button>
+    </form>
+
+    <div class="container">
+        <?php while ($row = $result->fetch_assoc()): ?>
+            <div class="card">
+                <h3><?= htmlspecialchars($row["title"]) ?></h3>
+                <p><?= htmlspecialchars($row["content"]) ?></p>
             </div>
-
-            <div class="pin content-card">
-                <h4>Resource</h4>
-                <p>Link to useful course material</p>
-            </div>
+        <?php endwhile; ?>
+    </div>
+                </body>
+            </html>
+            <?php $conn->close(); ?>    
         </div>
-        </div>
-
-
 
         <div class="discussions">
 
