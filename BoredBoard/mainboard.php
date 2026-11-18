@@ -22,7 +22,7 @@ while ($row = mysqli_fetch_assoc($result)) {
     $schedule[$row["weekday"]][] = $row;
 }
 /* same exact thing for the assignment data, its being grabbed and organized in an array */
-$sql_assignments = "SELECT a.title, a.description, a.due_date, c.class_name
+$sql_assignments = "SELECT a.id, a.title, a.description, a.due_date, a.completed, c.class_name
                     FROM assignments a
                     JOIN classes c ON a.class_id = c.id
                     WHERE c.student_id = $student_id
@@ -36,12 +36,9 @@ while ($row = mysqli_fetch_assoc($assignment_result)) {
     $assignments[$day][] = $row; 
 }
 
-$sql_classes = "SELECT class_name, teacher FROM classes WHERE student_id = $student_id ORDER BY id";
+$sql_classes = "SELECT class_name, teacher, grade FROM classes WHERE student_id = $student_id ORDER BY id";
 
 $class_result = mysqli_query($conn, $sql_classes);
-
-$grades = ["B+", "A", "A-", "A"];
-$i = 0;
 
 
 
@@ -75,6 +72,7 @@ $i = 0;
     <title>Document</title>
 </head>
 <link rel="stylesheet" href="mainboardstyle.css">
+<script src="theme.js"></script>
 
 <body>    
 
@@ -84,6 +82,12 @@ $i = 0;
             <span>board</span>
         </h1>
         <div class="header-right">
+            <div class="theme-picker">
+                <label>Board <input type="color" data-var="--board"></label>
+                <label>Back <input type="color" data-var="--back"></label>
+                <label>Accent <input type="color" data-var="--accent"></label>
+                <button type="button" id="theme-reset">Reset</button>
+            </div>
             <p><?php echo($student_email["email"])?></p>
             <a href="index.html">Log Out</a>
         </div> 
@@ -146,11 +150,15 @@ $i = 0;
                                 foreach ($assignments[$day] as $work) {
                                     //prints class name, and underneat the start time, hyphen, finish time.
                             ?>
-                                <div class="assignment-card">
-                                    <strong><?php echo htmlspecialchars($work["title"]); ?></strong><br>
-                                    <small> <?php echo htmlspecialchars($work["class_name"]); ?></small><br>
-                                    <small><?php echo date("g:i A", strtotime($work["due_date"])); ?></small>
-                                </div>
+                                <form method="POST" action="complete_assignment.php" class="assignment-form">
+                                    <input type="hidden" name="assignment_id" value="<?php echo (int)$work["id"]; ?>">
+                                    <button type="submit" class="assignment-card <?php echo $work["completed"] ? "done" : ""; ?>"
+                                            title="<?php echo $work["completed"] ? "Click to mark not complete" : "Click to mark complete"; ?>">
+                                        <strong><?php echo $work["completed"] ? "✓ " : ""; ?><?php echo htmlspecialchars($work["title"]); ?></strong><br>
+                                        <small> <?php echo htmlspecialchars($work["class_name"]); ?></small><br>
+                                        <small><?php echo date("g:i A", strtotime($work["due_date"])); ?></small>
+                                    </button>
+                                </form>
 
                             <?php
                                 }
@@ -184,11 +192,10 @@ $i = 0;
                     <div class="grade-card">
                         <h2><?php echo htmlspecialchars($class["class_name"]); ?></h2>
                         <p><?php echo htmlspecialchars($class["teacher"]); ?></p>
-                        <h2><?php echo $grades[$i % 4]; ?></h2>
+                        <h2><?php echo htmlspecialchars($class["grade"] ?? "—"); ?></h2>
                     </div>
 
                 <?php
-                    $i++;
             }
                 ?>
         </div>
@@ -227,11 +234,7 @@ $i = 0;
                         form { background: white; padding: 5px; border-radius: 8px; max-width: 200px;
                         margin: 20 0 0px auto; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
                         input, textarea {width: 100%; margin-top: 10px; padding: 3px; box-sizing: border-box;}
-<<<<<<< HEAD
                         .container {display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;}
-=======
-                        .container {display: flex; flex-wrap: wrap; gap: 10px;}
->>>>>>> f9a000a0e0d8f60fe3e4e5c20e70e868feb09a38
                         .card {background: white; width: 200px; padding: 5px; border-radius: 8px;}
                     </style>
             </head>
@@ -259,8 +262,8 @@ $i = 0;
 
         <div class="discussions">
 
-            <div class="discussion-section panel">
-                <h2>Active Discussions</h2>
+            <details class="discussion-section panel" open>
+                <summary><h2>Active Discussions</h2></summary>
 
                 <div class="discussion-content stack">
 
@@ -283,7 +286,7 @@ $i = 0;
                     </div>
 
                 </div>
-            </div>
+            </details>
         </div>
 
 

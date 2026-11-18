@@ -58,22 +58,23 @@ CREATE TABLE `classes` (
   `id` int(11) NOT NULL,
   `student_id` int(11) NOT NULL,
   `class_name` varchar(100) NOT NULL,
-  `teacher` varchar(100) DEFAULT NULL
+  `teacher` varchar(100) DEFAULT NULL,
+  `grade` varchar(3) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `classes`
 --
 
-INSERT INTO `classes` (`id`, `student_id`, `class_name`, `teacher`) VALUES
-(1, 1, 'MATH 217', 'Prof. Anderson'),
-(2, 1, 'CMST 191', 'Prof. Bennett'),
-(3, 1, 'SE 250', 'Prof. Carter'),
-(4, 1, 'CSCI 212', 'Prof. Davis'),
-(5, 3, 'CHEM 211', 'Prof. Wilson'),
-(6, 3, 'STAT 353', 'Prof. Thompson'),
-(7, 3, 'CSCI 340', 'Prof. Martin'),
-(8, 3, 'CSCI 310', 'Prof. Roberts');
+INSERT INTO `classes` (`id`, `student_id`, `class_name`, `teacher`, `grade`) VALUES
+(1, 1, 'MATH 217', 'Prof. Anderson', 'B+'),
+(2, 1, 'CMST 191', 'Prof. Bennett', 'A'),
+(3, 1, 'SE 250', 'Prof. Carter', 'A-'),
+(4, 1, 'CSCI 212', 'Prof. Davis', 'A'),
+(5, 3, 'CHEM 211', 'Prof. Wilson', 'A-'),
+(6, 3, 'STAT 353', 'Prof. Thompson', 'B'),
+(7, 3, 'CSCI 340', 'Prof. Martin', 'A'),
+(8, 3, 'CSCI 310', 'Prof. Roberts', 'B+');
 
 -- --------------------------------------------------------
 

@@ -1,0 +1,116 @@
+warning: in the working copy of 'BoredBoard/mainboard.php', LF will be replaced by CRLF the next time Git touches it
+[1mdiff --git a/BoredBoard/mainboard.php b/BoredBoard/mainboard.php[m
+[1mindex 727a997..b76ce8d 100644[m
+[1m--- a/BoredBoard/mainboard.php[m
+[1m+++ b/BoredBoard/mainboard.php[m
+[36m@@ -22,7 +22,7 @@[m [mwhile ($row = mysqli_fetch_assoc($result)) {[m
+     $schedule[$row["weekday"]][] = $row;[m
+ }[m
+ /* same exact thing for the assignment data, its being grabbed and organized in an array */[m
+[31m-$sql_assignments = "SELECT a.title, a.description, a.due_date, c.class_name[m
+[32m+[m[32m$sql_assignments = "SELECT a.id, a.title, a.description, a.due_date, a.completed, c.class_name[m
+                     FROM assignments a[m
+                     JOIN classes c ON a.class_id = c.id[m
+                     WHERE c.student_id = $student_id[m
+[36m@@ -36,13 +36,10 @@[m [mwhile ($row = mysqli_fetch_assoc($assignment_result)) {[m
+     $assignments[$day][] = $row; [m
+ }[m
+ [m
+[31m-$sql_classes = "SELECT class_name, teacher FROM classes WHERE student_id = $student_id ORDER BY id";[m
+[32m+[m[32m$sql_classes = "SELECT class_name, teacher, grade FROM classes WHERE student_id = $student_id ORDER BY id";[m
+ [m
+ $class_result = mysqli_query($conn, $sql_classes);[m
+ [m
+[31m-$grades = ["B+", "A", "A-", "A"];[m
+[31m-$i = 0;[m
+[31m-[m
+ [m
+ [m
+ ?>[m
+[36m@@ -75,6 +72,7 @@[m [m$i = 0;[m
+     <title>Document</title>[m
+ </head>[m
+ <link rel="stylesheet" href="mainboardstyle.css">[m
+[32m+[m[32m<script src="theme.js"></script>[m
+ [m
+ <body>    [m
+ [m
+[36m@@ -84,6 +82,12 @@[m [m$i = 0;[m
+             <span>board</span>[m
+         </h1>[m
+         <div class="header-right">[m
+[32m+[m[32m            <div class="theme-picker">[m
+[32m+[m[32m                <label>Board <input type="color" data-var="--board"></label>[m
+[32m+[m[32m                <label>Back <input type="color" data-var="--back"></label>[m
+[32m+[m[32m                <label>Accent <input type="color" data-var="--accent"></label>[m
+[32m+[m[32m                <button type="button" id="theme-reset">Reset</button>[m
+[32m+[m[32m            </div>[m
+             <p><?php echo($student_email["email"])?></p>[m
+             <a href="index.html">Log Out</a>[m
+         </div> [m
+[36m@@ -146,11 +150,15 @@[m [m$i = 0;[m
+                                 foreach ($assignments[$day] as $work) {[m
+                                     //prints class name, and underneat the start time, hyphen, finish time.[m
+                             ?>[m
+[31m-                                <div class="assignment-card">[m
+[31m-                                    <strong><?php echo htmlspecialchars($work["title"]); ?></strong><br>[m
+[31m-                                    <small> <?php echo htmlspecialchars($work["class_name"]); ?></small><br>[m
+[31m-                                    <small><?php echo date("g:i A", strtotime($work["due_date"])); ?></small>[m
+[31m-                                </div>[m
+[32m+[m[32m                                <form method="POST" action="complete_assignment.php" class="assignment-form">[m
+[32m+[m[32m                                    <input type="hidden" name="assignment_id" value="<?php echo (int)$work["id"]; ?>">[m
+[32m+[m[32m                                    <button type="submit" class="assignment-card <?php echo $work["completed"] ? "done" : ""; ?>"[m
+[32m+[m[32m                                            title="<?php echo $work["completed"] ? "Click to mark not complete" : "Click to mark complete"; ?>">[m
+[32m+[m[32m                                        <strong><?php echo $work["completed"] ? "✓ " : ""; ?><?php echo htmlspecialchars($work["title"]); ?></strong><br>[m
+[32m+[m[32m                                        <small> <?php echo htmlspecialchars($work["class_name"]); ?></small><br>[m
+[32m+[m[32m                                        <small><?php echo date("g:i A", strtotime($work["due_date"])); ?></small>[m
+[32m+[m[32m                                    </button>[m
+[32m+[m[32m                                </form>[m
+ [m
+                             <?php[m
+                                 }[m
+[36m@@ -184,11 +192,10 @@[m [m$i = 0;[m
+                     <div class="grade-card">[m
+                         <h2><?php echo htmlspecialchars($class["class_name"]); ?></h2>[m
+                         <p><?php echo htmlspecialchars($class["teacher"]); ?></p>[m
+[31m-                        <h2><?php echo $grades[$i % 4]; ?></h2>[m
+[32m+[m[32m                        <h2><?php echo htmlspecialchars($class["grade"] ?? "—"); ?></h2>[m
+                     </div>[m
+ [m
+                 <?php[m
+[31m-                    $i++;[m
+             }[m
+                 ?>[m
+         </div>[m
+[36m@@ -227,11 +234,7 @@[m [m$i = 0;[m
+                         form { background: white; padding: 5px; border-radius: 8px; max-width: 200px;[m
+                         margin: 20 0 0px auto; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }[m
+                         input, textarea {width: 100%; margin-top: 10px; padding: 3px; box-sizing: border-box;}[m
+[31m-<<<<<<< HEAD[m
+                         .container {display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;}[m
+[31m-=======[m
+[31m-                        .container {display: flex; flex-wrap: wrap; gap: 10px;}[m
+[31m->>>>>>> f9a000a0e0d8f60fe3e4e5c20e70e868feb09a38[m
+                         .card {background: white; width: 200px; padding: 5px; border-radius: 8px;}[m
+                     </style>[m
+             </head>[m
+[36m@@ -259,8 +262,8 @@[m [m$i = 0;[m
+ [m
+         <div class="discussions">[m
+ [m
+[31m-            <div class="discussion-section panel">[m
+[31m-                <h2>Active Discussions</h2>[m
+[32m+[m[32m            <details class="discussion-section panel" open>[m
+[32m+[m[32m                <summary><h2>Active Discussions</h2></summary>[m
+ [m
+                 <div class="discussion-content stack">[m
+ [m
+[36m@@ -283,7 +286,7 @@[m [m$i = 0;[m
+                     </div>[m
+ [m
+                 </div>[m
+[31m-            </div>[m
+[32m+[m[32m            </details>[m
+         </div>[m
+ [m
+ [m
